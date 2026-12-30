@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Security
+
+- pyarrow moves from 18.1 to 26.0.1. Versions below 26.0.1 have a memory-safety hole in the Brotli decoder
+  (CVE-2026-111497, GHSA-9v8h-qqgm-4m35) that a crafted Parquet file can reach. The project reads only the files it
+  generates itself, and its results are the same as before. To update, run `pip install -r requirements.txt` again.
+
 ## [1.0.3] - 2026-11-27
 
 ### Changed
